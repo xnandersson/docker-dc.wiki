@@ -15,3 +15,10 @@ $ docker run \
     -p 1024:1024 -p 3268:3268 -p 3269:3269 \
     xnandersson/samba-ad-dc /bin/bash
 ```
+
+```
+samba-tool domain provision   --domain=${SAMBA_DOMAIN}   --host-name=${SAMBA_HOST_NAME}   --adminpass=${SAMBA_ADMINPASS}   --krbtgtpass=${SAMBA_KRBTGTPASS}   --realm=${SAMBA_REALM}
+cp /var/lib/samba/private/krb5.conf /etc/krb5.conf
+service samba-ad-dc start
+samba-tool user create nandersson Secret012
+```
